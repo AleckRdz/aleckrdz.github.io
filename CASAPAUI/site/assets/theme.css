@@ -227,6 +227,26 @@ body.nav-is-open { overflow: hidden; }
 .footer-bottom nav { display: flex; gap: 22px; }
 .footer-bottom a { color: #d9d1c3; }
 
+/* Burbuja flotante de WhatsApp */
+.wa-float {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 28px);
+  bottom: clamp(14px, 2.4vw, 28px);
+  z-index: 45;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  box-shadow: 0 10px 24px #24232140;
+  transition: transform .3s, box-shadow .3s, background .3s;
+}
+.wa-float svg { width: 27px; height: 27px; fill: currentColor; }
+.wa-float:hover { transform: translateY(-3px); background: #1FBE5A; box-shadow: 0 14px 30px #24232159; }
+.wa-float:focus-visible { outline: 2px solid #242321; outline-offset: 4px; }
+
 /* Collection */
 .editorial-heading h1 { font-size: clamp(56px, 7vw, 110px); line-height: .9; }
 .editorial-heading > p.accent { font-size: clamp(20px, 2vw, 30px); margin-top: 20px; }
@@ -285,5 +305,7 @@ form label { font-size: 10px; }
   .footer-bottom nav { gap: 18px; }
   .vanity-specs { grid-template-columns: 1fr; }
   .collection-actions { flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 14px; }
+  .wa-float { width: 52px; height: 52px; }
+  .wa-float svg { width: 24px; height: 24px; }
   .editorial-heading h1 { font-size: 14vw; }
 }
