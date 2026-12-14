@@ -11,6 +11,14 @@
   border-radius: 0;
 }
 
+.itm-booking-modal .modal-header img {
+  display: block;
+  height: 40px;
+  width: auto;
+  max-width: 250px;
+  object-fit: contain;
+}
+
 .itm-booking-modal .modal-body {
   padding: 0 !important;
   overflow: hidden;
