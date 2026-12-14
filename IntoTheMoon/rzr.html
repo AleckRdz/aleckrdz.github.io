@@ -31,6 +31,7 @@
     <link href="./assets/fonts/hotel-icons/hotel-icons.min.css" rel="stylesheet">
     <link href="./assets/css/plugins.css" rel="stylesheet" media="print" onload="this.media='all'; this.onload=null">
     <link href="./assets/css/theme.css" rel="stylesheet" media="print" onload="this.media='all'; this.onload=null">
+    <link href="./assets/css/itm-booking.css" rel="stylesheet">
     <noscript>
         <link href="./assets/css/plugins.css" rel="stylesheet">
         <link href="./assets/css/theme.css" rel="stylesheet">
@@ -637,7 +638,7 @@
                         <div class="col-12">
                             <div class="card bg-primary border-0 shadow-sm">
                                 <div class="card-body p-5">
-                                    <form class="row g-4" method="post" onsubmit="reservacion1(event)">
+                                    <form class="row g-4" method="post" data-booking-form>
                                         <div class="col-12 col-lg-5 col-md-7">
                                             <div class="mb-0">
                                                 <div class="position-relative">
@@ -1126,76 +1127,6 @@
 <script defer src="https://cdn.jsdelivr.net/npm/fecha@4.2.3/dist/fecha.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/hotel-datepicker@4.12.4/dist/js/hotel-datepicker.min.js"></script>
 <script>
-    function formatDateForCloudbeds(dateString) {
-        if (!dateString) return "";
-        const months = {
-            'Enero': '01', 'Febrero': '02', 'Marzo': '03', 'Abril': '04', 'Mayo': '05', 'Junio': '06',
-            'Julio': '07', 'Agosto': '08', 'Septiembre': '09', 'Octubre': '10', 'Noviembre': '11', 'Diciembre': '12',
-            'Ene': '01', 'Feb': '02', 'Mar': '03', 'Abr': '04', 'May': '05', 'Jun': '06',
-            'Jul': '07', 'Ago': '08', 'Sep': '09', 'Oct': '10', 'Nov': '11', 'Dic': '12'
-        };
-        const regex = /(\S+) (\d{1,2}) (\S+) (\d{4})/;
-        const match = dateString.match(regex);
-        if (!match) return "";
-        const day = match[2].padStart(2, '0');
-        const month = months[match[3]];
-        const year = match[4];
-        if (!month) return "";
-        return year + '-' + month + '-' + day;
-    }
-
-    function reservacion(e) {
-        e.preventDefault();
-        var dateValue = document.getElementById('txtCheckDate').value;
-        var checkIn = '';
-        var checkOut = '';
-        if (dateValue && dateValue.includes(' - ')) {
-            var dates = dateValue.split(' - ');
-            checkIn = formatDateForCloudbeds(dates[0]);
-            checkOut = formatDateForCloudbeds(dates[1]);
-        } else if (dateValue) {
-            checkIn = formatDateForCloudbeds(dateValue);
-        }
-        var adultsInput = document.getElementById('txtCheckAdults');
-        var adults = 2;
-        if (adultsInput) {
-            var parsed = parseInt(adultsInput.value, 10);
-            if (!isNaN(parsed) && parsed >= 1) adults = parsed;
-        }
-        var baseUrl = 'https://hotels.cloudbeds.com/es/reservation/RWyRAu';
-        var params = [];
-        if (checkIn) params.push('checkin=' + checkIn);
-        if (checkOut) params.push('checkout=' + checkOut);
-        if (adults) params.push('guests=' + adults);
-        window.open(baseUrl + (params.length ? '#' + params.join('&') : ''), '_blank');
-    }
-
-    function reservacion1(e) {
-        e.preventDefault();
-        var dateValue = document.getElementById('txtCheckDate1').value;
-        var checkIn = '';
-        var checkOut = '';
-        if (dateValue && dateValue.includes(' - ')) {
-            var dates = dateValue.split(' - ');
-            checkIn = formatDateForCloudbeds(dates[0]);
-            checkOut = formatDateForCloudbeds(dates[1]);
-        } else if (dateValue) {
-            checkIn = formatDateForCloudbeds(dateValue);
-        }
-        var adultsInput = document.getElementById('txtCheckAdults1');
-        var adults = 2;
-        if (adultsInput) {
-            var parsed = parseInt(adultsInput.value, 10);
-            if (!isNaN(parsed) && parsed >= 1) adults = parsed;
-        }
-        var baseUrl = 'https://hotels.cloudbeds.com/es/reservation/RWyRAu';
-        var params = [];
-        if (checkIn) params.push('checkin=' + checkIn);
-        if (checkOut) params.push('checkout=' + checkOut);
-        if (adults) params.push('guests=' + adults);
-        window.open(baseUrl + (params.length ? '#' + params.join('&') : ''), '_blank');
-    }
-
     document.addEventListener('DOMContentLoaded', function () {
         var input = document.getElementById('txtCheckDate');
         var input2 = document.getElementById('txtCheckDate1');
@@ -1294,10 +1225,25 @@
     });
 </script>
 
-<!-- Cloudbeds Booking Widget -->
-<script async src="https://hotels.cloudbeds.com/widget/horizontal/load.js"></script>
+<!-- Modal Reservar -->
+<div class="modal fade itm-booking-modal" id="modalReservar" tabindex="-1" aria-labelledby="modalReservarLabel" aria-hidden="true">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content">
+            <div class="modal-header">
+                <img src="./assets/img/logos/logo2.webp" alt="Into The Moon" height="40" width="250" loading="lazy">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <iframe
+                    title="Reserva tu estancia"
+                    allow="payment; fullscreen; clipboard-read; clipboard-write"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
 
 <script defer src="./assets/js/plugins.js"></script>
 <script defer src="./assets/js/theme.js"></script>
+<script defer src="./assets/js/itm-booking.js"></script>
 </body>
 </html>
